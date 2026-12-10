@@ -1,0 +1,19 @@
+# Varredura de um setor: tarefa longa com progresso e cancelamento.
+# goal
+string sector_id
+int32 grid_rows
+int32 grid_cols
+float32 standoff_m
+float32 z_min
+float32 z_max
+---
+# result
+bool success
+int32 captures_ok
+string detail
+---
+# feedback
+int32 current_waypoint
+int32 total_waypoints
+float32 percent
+int32 captures
