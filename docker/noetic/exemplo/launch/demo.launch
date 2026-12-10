@@ -1,0 +1,8 @@
+<launch>
+  <!-- O roslaunch sobe o mestre (roscore) se não houver um. -->
+  <arg name="uav" default="uav1"/>
+  <node pkg="ap_a_noetic" type="estado.py" name="estado_$(arg uav)" output="screen">
+    <param name="namespace" value="$(arg uav)"/>
+  </node>
+  <node pkg="rosbag" type="record" name="gravador" args="-O /saida/ap_a.bag /$(arg uav)/mission_state"/>
+</launch>

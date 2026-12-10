@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ap_a_noetic</name>
+  <version>0.1.0</version>
+  <description>Apêndice A: um nó rospy, um launch XML e um bag, no Noetic.</description>
+  <maintainer email="noreply@example.com">Diogo Henrique Fragoso</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>rosbag</exec_depend>
+</package>
