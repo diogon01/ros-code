@@ -10,6 +10,7 @@ import signal
 
 import rclpy
 from rclpy.executors import SingleThreadedExecutor
+from rcl_interfaces.msg import SetParametersResult
 from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import JointState
@@ -47,21 +48,26 @@ class Marcha(Node):
     def __init__(self) -> None:
         super().__init__('marcha')
         self.declare_parameter('passos_por_s', 1.0)
+        f = self.get_parameter('passos_por_s').value
+        if not frequencia_valida(f):
+            raise ValueError(f'passos_por_s={f!r} fora de (0, {MAX_PASSOS_POR_S}]')
+        # Valor inválido em execução é recusado: o parâmetro nem muda.
+        self.add_on_set_parameters_callback(self._recusa_invalida)
         self._pub = self.create_publisher(JointState, 'joint_states', 10)
         self._fase = 0.0
-        self._f = 1.0
         self._ultimo = self.get_clock().now()
         self._timer = self.create_timer(1.0 / 30.0, self._tick)    # 30 Hz
 
+    def _recusa_invalida(self, params) -> SetParametersResult:
+        for p in params:
+            if p.name == 'passos_por_s' and not frequencia_valida(p.value):
+                motivo = f'passos_por_s={p.value!r} fora de (0, {MAX_PASSOS_POR_S}]'
+                self.get_logger().warning(f'{motivo}; recusado')
+                return SetParametersResult(successful=False, reason=motivo)
+        return SetParametersResult(successful=True)
+
     def _frequencia(self) -> float:
-        f = self.get_parameter('passos_por_s').value
-        if frequencia_valida(f):
-            self._f = float(f)
-        else:
-            self.get_logger().warning(
-                f'passos_por_s={f!r} fora de (0, {MAX_PASSOS_POR_S}]; mantendo {self._f}',
-                throttle_duration_sec=5.0)
-        return self._f
+        return float(self.get_parameter('passos_por_s').value)
 
     def _tick(self) -> None:
         now = self.get_clock().now()

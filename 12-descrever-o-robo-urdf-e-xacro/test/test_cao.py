@@ -117,16 +117,20 @@ def test_frequency_validation(f, ok):
     assert frequencia_valida(f) is ok
 
 
-def test_node_survives_an_invalid_frequency():
-    """O aviso de parâmetro inválido usa a API de log do rclpy atual (warning, não warn)."""
+def test_frequency_changes_at_runtime_and_invalid_is_refused():
+    """Mudar em execução funciona; valor inválido é recusado e o parâmetro não muda."""
     import rclpy
     from rclpy.parameter import Parameter
     from c12_robot.marcha import Marcha
     rclpy.init()
     try:
         node = Marcha()
-        node.set_parameters([Parameter('passos_por_s', value=9.0)])
-        assert node._frequencia() == 1.0
+        ok = node.set_parameters([Parameter('passos_por_s', value=2.0)])[0]
+        assert ok.successful and node._frequencia() == 2.0
+        node._tick()
+        bad = node.set_parameters([Parameter('passos_por_s', value=9.0)])[0]
+        assert not bad.successful and 'fora de' in bad.reason
+        assert node._frequencia() == 2.0
         node._tick()
         node.destroy_node()
     finally:

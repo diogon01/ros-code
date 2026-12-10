@@ -28,7 +28,7 @@ Terminal 2 (pare cada comando com Ctrl+C):
 ros2 topic hz /joint_states
 ros2 topic hz /tf
 ros2 run tf2_ros tf2_echo base_link fe_pe -r 5
-ros2 param set /marcha passos_por_s 9.0      # recusado, com aviso no terminal 1
+ros2 param set /marcha passos_por_s 9.0      # recusado: Setting parameter failed (código 0)
 ```
 
 No RViz: *Fixed Frame* `base_link`, adicione *RobotModel* (tópico `/robot_description`) e *TF*.
@@ -49,6 +49,6 @@ colcon test --packages-select c12_robot && colcon test-result --test-result-base
 - `gz sdf -p` sai com 13 links e 12 juntas: os quatro pés, ligados por junta fixa, são fundidos nas canelas, mas continuam no SDF como `<frame name='fe_pe' ...>`.
 - Com a marcha: `/joint_states` a ~30 Hz, `/tf` a ~15 Hz (o `robot_state_publisher` publica no máximo a `publish_frequency`, 20 Hz; com ângulos a cada 33 ms, publica um e pula o seguinte). `tf2_echo ... -r 5` mostra o pé mudando, por exemplo `[0.414, 0.150, -0.389]`, `[0.323, 0.150, -0.393]`, `[0.300, 0.150, -0.375]`. Sem `-r`, o `tf2_echo` lê a 1 Hz, o ritmo da marcha, e o pé parece parado.
 - O `robot_state_publisher` avisa que a raiz `base_link` tem inércia e o KDL não usa a inércia da raiz; para a árvore de frames, não muda nada.
-- `passos_por_s 9.0` → `passos_por_s=9.0 fora de (0, 5.0]; mantendo 1.0`.
+- `ros2 param set /marcha passos_por_s 9.0` → `Setting parameter failed: passos_por_s=9.0 fora de (0, 5.0]` (código de saída 0) e o parâmetro fica em 1.0; `2.0` é aceito em execução.
 - Com `marcha:=false`: `Invalid frame ID "base_link" ... frame does not exist` (as juntas móveis não têm ângulo, então nada liga o corpo às pernas), mas `tf2_echo fe_canela fe_pe` → `[0.000, 0.000, -0.220]` (a junta fixa vai para `/tf_static`).
-- Testes: 19 (12 juntas com eixo e limite; raiz única; toda peça alcançada uma vez a partir do corpo, e uma perna presa num laço é pega; massa em toda peça com corpo; pernas espelhadas; `check_urdf` aceita; a marcha respeita ângulos e velocidades; validação da frequência; o nó sobrevive a um valor inválido; trote em pares diagonais).
+- Testes: 19 (12 juntas com eixo e limite; raiz única; toda peça alcançada uma vez a partir do corpo, e uma perna presa num laço é pega; massa em toda peça com corpo; pernas espelhadas; `check_urdf` aceita; a marcha respeita ângulos e velocidades; validação da frequência; mudança em execução aceita e valor inválido recusado sem mudar o parâmetro; trote em pares diagonais).
