@@ -1,7 +1,7 @@
-"""A cena do cap. 23: um publicador de pose e dois assinantes, um deles mudo.
+"""A cena do cap. 25: um publicador de pose e dois assinantes, um deles mudo.
 
-    ros2 run c23_diag publicador   (pose a 10 Hz em /uav1/pose, BEST_EFFORT, como sensor)
-    ros2 run c23_diag assinante --ros-args -p nome:=captura -p confiavel:=true
+    ros2 run c25_diag publicador   (pose a 10 Hz em /uav1/pose, BEST_EFFORT, como sensor)
+    ros2 run c25_diag assinante --ros-args -p nome:=captura -p confiavel:=true
 
 O assinante conta o que recebe e diz, a cada 2 s, quantas mensagens chegaram.
 Nenhum dos dois sabe do outro, e nenhum dá erro: o sintoma é só o silêncio.

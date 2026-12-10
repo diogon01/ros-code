@@ -1,4 +1,4 @@
-"""Cap. 23: a regra dos pares, a testemunha e a linha de comando (sem grafo rodando)."""
+"""Cap. 25: a regra dos pares, a testemunha e a linha de comando (sem grafo rodando)."""
 from types import SimpleNamespace as NS
 
 import pytest
@@ -7,7 +7,7 @@ from rclpy.qos import DurabilityPolicy, LivelinessPolicy, QoSProfile, Reliabilit
 
 from rclpy.type_hash import TypeHash
 
-from c23_diag.diagnosticar import WITNESS, pairs, parse, type_problem
+from c25_diag.diagnosticar import WITNESS, pairs, parse, type_problem
 
 
 AUTO = LivelinessPolicy.AUTOMATIC

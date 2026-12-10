@@ -3,7 +3,7 @@ import os
 
 from setuptools import setup
 
-package_name = 'c23_diag'
+package_name = 'c25_diag'
 
 setup(
     name=package_name,
@@ -23,9 +23,9 @@ setup(
     license='MIT',
     entry_points={
         'console_scripts': [
-            'publicador = c23_diag.cena:publicador',
-            'assinante = c23_diag.cena:assinante',
-            'diagnosticar = c23_diag.diagnosticar:main',
+            'publicador = c25_diag.cena:publicador',
+            'assinante = c25_diag.cena:assinante',
+            'diagnosticar = c25_diag.diagnosticar:main',
         ],
     },
 )

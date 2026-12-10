@@ -3,7 +3,7 @@ import os
 
 from setuptools import setup
 
-package_name = 'c22_porte'
+package_name = 'c24_porte'
 
 setup(
     name=package_name,
@@ -23,7 +23,7 @@ setup(
     license='MIT',
     entry_points={
         'console_scripts': [
-            'comparar = c22_porte.comparar:main',
+            'comparar = c24_porte.comparar:main',
         ],
     },
 )

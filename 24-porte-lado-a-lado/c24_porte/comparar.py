@@ -1,6 +1,6 @@
-"""Compara o package.xml de um pacote antes e depois do porte ROS 1 -> ROS 2 (cap. 22).
+"""Compara o package.xml de um pacote antes e depois do porte ROS 1 -> ROS 2 (cap. 24).
 
-    ros2 run c22_porte comparar <antigo/package.xml> <novo/package.xml>
+    ros2 run c24_porte comparar <antigo/package.xml> <novo/package.xml>
 
 Mostra o formato, a ferramenta de build, o build_type exportado e as
 dependências que saíram e entraram. Sai com 1 se o pacote novo ainda tem cara

@@ -1,7 +1,7 @@
-"""Cap. 22: o comparador de package.xml, contra os pares do porte (sem ROS rodando)."""
+"""Cap. 24: o comparador de package.xml, contra os pares do porte (sem ROS rodando)."""
 import os
 
-from c22_porte.comparar import compare, read
+from c24_porte.comparar import compare, read
 
 EX = os.path.join(os.path.dirname(__file__), '..', 'exemplos')
 

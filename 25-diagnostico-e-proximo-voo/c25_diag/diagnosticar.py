@@ -1,7 +1,7 @@
-"""O grafo visto de fora (cap. 23): quem publica, quem assina, se os contratos
+"""O grafo visto de fora (cap. 25): quem publica, quem assina, se os contratos
 combinam e o que de fato passa no tópico.
 
-    ros2 run c23_diag diagnosticar <tópico> [--segundos 3]
+    ros2 run c25_diag diagnosticar <tópico> [--segundos 3]
 
 Para cada par publicador x assinante, usa a mesma regra de compatibilidade de
 QoS do ROS 2 (rclpy.qos.qos_check_compatible); um par que a regra não consegue
