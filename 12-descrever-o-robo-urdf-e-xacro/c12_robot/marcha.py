@@ -20,7 +20,7 @@ FASE = {'fe': 0.0, 'td': 0.0, 'fd': math.pi, 'te': math.pi}   # pares diagonais
 JUNTAS = [f'{p}_{j}' for p in PERNAS for j in ('abducao', 'quadril', 'joelho')]
 
 
-MAX_PASSOS_POR_S = 5.0   # acima disso, a junta mais rápida passa de 10 rad/s, o limite do URDF
+MAX_PASSOS_POR_S = 5.0   # teto com folga: o joelho chega a 9,42 rad/s; o limite do URDF é 10 rad/s
 
 
 def angulos_na_fase(fase_base: float) -> dict:

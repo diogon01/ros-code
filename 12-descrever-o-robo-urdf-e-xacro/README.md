@@ -1,6 +1,6 @@
 # Cap. 12 — Descrever o robô: URDF, xacro e a árvore de frames
 
-Um robô de quatro pernas, didático, descrito em `urdf/cao.urdf.xacro`. A perna é escrita uma vez (macro `perna`) e usada quatro; cada perna tem três juntas (abdução, quadril e joelho), 12 ao todo. O nó `marcha` publica os ângulos das juntas em `/joint_states` (um trote: pernas em diagonal juntas; parâmetro `passos_por_s`, de 0 a 5, padrão 1), e o `robot_state_publisher` junta esses ângulos com o URDF e publica a árvore de frames (`/tf` e `/tf_static`).
+Um robô de quatro pernas, didático, descrito em `urdf/cao.urdf.xacro`. A perna é escrita uma vez (macro `perna`) e usada quatro; cada perna tem três juntas (abdução, quadril e joelho), 12 ao todo. O nó `marcha` publica os ângulos das juntas em `/joint_states` (um trote: pernas em diagonal juntas; parâmetro `passos_por_s` na faixa `(0, 5]`, padrão 1; 5 é um teto com folga: o joelho chega a 9,42 rad/s, abaixo dos 10 rad/s do URDF), e o `robot_state_publisher` junta esses ângulos com o URDF e publica a árvore de frames (`/tf` e `/tf_static`).
 
 Medidas e massas são de um robô de brinquedo, não de um modelo comercial.
 
