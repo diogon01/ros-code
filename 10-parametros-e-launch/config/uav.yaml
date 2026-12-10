@@ -1,0 +1,9 @@
+# Parâmetros do UAV simulado (cap. 10). A chave de primeiro nível casa com o
+# nome do nó em qualquer namespace (/**), então o mesmo arquivo serve a uav1, uav2...
+/**/scan_server:
+  ros__parameters:
+    step_s: 0.2            # s por ponto (voo + foto)
+    battery_per_wp: 0.01   # fração da bateria gasta por ponto
+/**/goto_server:
+  ros__parameters:
+    delay_s: 0.0
