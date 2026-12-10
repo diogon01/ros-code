@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Cópia de software/ros_ws/src/tcc_mavros/package.xml do repositório do TCC, ramo ros2-lyrical; mantenedor omitido. -->
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tcc_mavros</name>
+  <version>0.1.0</version>
+  <description>
+    Missões MAVROS 2 do TCC (IoD offshore) — ROS 2 Lyrical.
+    Exp7: serpentina densa por face com gimbal/ROI e retomada (EXP7-R).
+  </description>
+  <maintainer email="noreply@example.com">(omitido nesta cópia)</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>mavros</exec_depend>
+  <exec_depend>mavros_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

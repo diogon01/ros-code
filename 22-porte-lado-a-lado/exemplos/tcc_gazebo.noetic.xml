@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Cópia de software/ros_ws/src/tcc_gazebo/package.xml do repositório do TCC, ramo main; mantenedor omitido. -->
+<package format="2">
+  <name>tcc_gazebo</name>
+  <version>0.0.1</version>
+  <description>The tcc_gazebo package for Swarm Simulation</description>
+  <maintainer email="noreply@example.com">(omitido nesta cópia)</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>gazebo_ros</depend>
+  <depend>rospy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_srvs</depend>
+</package>

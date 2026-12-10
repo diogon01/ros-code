@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!-- Cópia de software/ros_ws/src/tcc_gazebo/package.xml do repositório do TCC, ramo ros2-lyrical; mantenedor omitido. -->
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tcc_gazebo</name>
+  <version>0.1.0</version>
+  <description>
+    Mundo, modelos e nós de simulação do TCC (IoD offshore) — ROS 2 Lyrical + Gazebo Jetty.
+    Exp7: plataforma Benkos, 4 UAVs ArduPilot (SITL JSON), câmera 20 MP, vento e captura.
+  </description>
+  <maintainer email="noreply@example.com">(omitido nesta cópia)</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_interfaces</exec_depend>
+  <exec_depend>mavros</exec_depend>
+  <exec_depend>mavros_extras</exec_depend>
+  <exec_depend>mavros_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>tcc_mavros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

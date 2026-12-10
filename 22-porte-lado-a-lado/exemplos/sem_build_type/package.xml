@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sem_build_type</name>
+  <version>0.0.1</version>
+  <description>Falha controlada do cap. 22: pacote ament_cmake sem export/build_type.</description>
+  <maintainer email="noreply@example.com">Diogo Henrique Fragoso</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <!-- Falta de propósito: <export><build_type>ament_cmake</build_type></export> -->
+</package>
