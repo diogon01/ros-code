@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<!-- Cap. 12: um robô de quatro pernas, didático. A perna é escrita UMA vez
+     (macro "perna") e usada quatro. Cada perna tem três juntas, como nos
+     quadrúpedes comuns: abdução (abre a perna para o lado), quadril e joelho.
+     Medidas e massas são de um robô de brinquedo, não de um modelo real. -->
+<robot name="cao" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Medidas (metros, quilos) -->
+  <xacro:property name="corpo_x" value="0.60"/>
+  <xacro:property name="corpo_y" value="0.30"/>
+  <xacro:property name="corpo_z" value="0.12"/>
+  <xacro:property name="corpo_m" value="8.0"/>
+  <xacro:property name="coxa_l" value="0.22"/>
+  <xacro:property name="canela_l" value="0.22"/>
+  <xacro:property name="perna_r" value="0.025"/>
+  <xacro:property name="segmento_m" value="0.6"/>
+
+  <!-- Inércia de uma caixa e de um cilindro (fórmulas de livro de física) -->
+  <xacro:macro name="inercia_caixa" params="m x y z">
+    <inertial>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0"
+               iyy="${m*(x*x+z*z)/12}" iyz="0" izz="${m*(x*x+y*y)/12}"/>
+    </inertial>
+  </xacro:macro>
+  <xacro:macro name="inercia_cilindro" params="m r h">
+    <inertial>
+      <origin xyz="0 0 ${-h/2}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0"
+               iyy="${m*(3*r*r+h*h)/12}" iyz="0" izz="${m*r*r/2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Um segmento de perna: um cilindro pendurado para baixo da junta -->
+  <xacro:macro name="segmento" params="nome comprimento">
+    <link name="${nome}">
+      <visual>
+        <origin xyz="0 0 ${-comprimento/2}"/>
+        <geometry><cylinder radius="${perna_r}" length="${comprimento}"/></geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${-comprimento/2}"/>
+        <geometry><cylinder radius="${perna_r}" length="${comprimento}"/></geometry>
+      </collision>
+      <xacro:inercia_cilindro m="${segmento_m}" r="${perna_r}" h="${comprimento}"/>
+    </link>
+  </xacro:macro>
+
+  <!-- O corpo -->
+  <link name="base_link">
+    <visual><geometry><box size="${corpo_x} ${corpo_y} ${corpo_z}"/></geometry></visual>
+    <collision><geometry><box size="${corpo_x} ${corpo_y} ${corpo_z}"/></geometry></collision>
+    <xacro:inercia_caixa m="${corpo_m}" x="${corpo_x}" y="${corpo_y}" z="${corpo_z}"/>
+  </link>
+
+  <!-- A perna: prefixo (fe, fd, te, td) e o canto do corpo onde ela nasce -->
+  <xacro:macro name="perna" params="prefixo x y">
+    <link name="${prefixo}_ombro">
+      <visual><geometry><sphere radius="0.04"/></geometry></visual>
+      <xacro:inercia_caixa m="0.4" x="0.08" y="0.08" z="0.08"/>
+    </link>
+    <joint name="${prefixo}_abducao" type="revolute">
+      <parent link="base_link"/>
+      <child link="${prefixo}_ombro"/>
+      <origin xyz="${x} ${y} 0"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="-0.8" upper="0.8" effort="30" velocity="10"/>
+    </joint>
+
+    <xacro:segmento nome="${prefixo}_coxa" comprimento="${coxa_l}"/>
+    <joint name="${prefixo}_quadril" type="revolute">
+      <parent link="${prefixo}_ombro"/>
+      <child link="${prefixo}_coxa"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-1.6" upper="1.6" effort="30" velocity="10"/>
+    </joint>
+
+    <xacro:segmento nome="${prefixo}_canela" comprimento="${canela_l}"/>
+    <joint name="${prefixo}_joelho" type="revolute">
+      <parent link="${prefixo}_coxa"/>
+      <child link="${prefixo}_canela"/>
+      <origin xyz="0 0 ${-coxa_l}"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-2.6" upper="0.0" effort="30" velocity="10"/>
+    </joint>
+
+    <!-- O pé é só um frame: onde a perna toca o chão -->
+    <link name="${prefixo}_pe"/>
+    <joint name="${prefixo}_pe_fixo" type="fixed">
+      <parent link="${prefixo}_canela"/>
+      <child link="${prefixo}_pe"/>
+      <origin xyz="0 0 ${-canela_l}"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Quatro pernas, uma linha cada -->
+  <xacro:perna prefixo="fe" x="${corpo_x/2}"  y="${corpo_y/2}"/>
+  <xacro:perna prefixo="fd" x="${corpo_x/2}"  y="${-corpo_y/2}"/>
+  <xacro:perna prefixo="te" x="${-corpo_x/2}" y="${corpo_y/2}"/>
+  <xacro:perna prefixo="td" x="${-corpo_x/2}" y="${-corpo_y/2}"/>
+</robot>

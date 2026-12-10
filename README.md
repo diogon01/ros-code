@@ -32,6 +32,7 @@ O SITL do ArduCopter e o plugin `ardupilot_gazebo` não fazem parte deste reposi
 | `09-actions-tarefa-longa` | actions |
 | `10-parametros-e-launch` | parâmetros e launch |
 | `11-lifecycle-nos-gerenciados` | nós gerenciados |
+| `12-descrever-o-robo-urdf-e-xacro` | o robô de quatro pernas em URDF e xacro |
 | `13-mundo-e-modelo-em-sdf` | o mundo no Gazebo Jetty |
 | `14-ponte-ros-gz` | a ponte Gazebo ↔ ROS |
 | `15-sensores-e-tf2` | sensores e transformadas |
@@ -41,12 +42,12 @@ O SITL do ArduCopter e o plugin `ardupilot_gazebo` não fazem parte deste reposi
 | `19-mavros2-ponte-mavlink` | MAVROS 2 |
 | `20-missao-um-uav` | a missão completa |
 | `21-bag-da-missao` | o bag da missão e a conferência |
-| `22-porte-lado-a-lado` | o porte ROS 1 → ROS 2 |
-| `23-diagnostico-e-proximo-voo` | diagnóstico |
-| `docker/noetic` | ROS 1 Noetic em contêiner (Apêndice A); fora do `colcon` |
+| `24-porte-lado-a-lado` | o porte ROS 1 → ROS 2 |
+| `25-diagnostico-e-proximo-voo` | diagnóstico |
+| `docker/noetic` | ROS 1 Noetic em contêiner (cap. 22 e Apêndice A); fora do `colcon` |
 | `00-chapter-template` | gabarito das pastas de capítulo |
 
-Os capítulos 1, 2 e 12 são conceituais e não têm pasta.
+Os capítulos 1, 2 e 23 são conceituais e não têm pasta; o 22 usa `docker/noetic`.
 
 ## Licenças
 
