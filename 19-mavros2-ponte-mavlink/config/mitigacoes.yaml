@@ -1,0 +1,24 @@
+# Por cima de apm_pluginlists.yaml e apm_config.yaml do próprio MAVROS 2.16.0.
+# Mesmo conteúdo do exp7_mavros.yaml do porte (ros2-lyrical): na missão completa,
+# o mavros_node abortou (SIGABRT) em 2 de 4 UAVs, um no plugin param (rajada de
+# "unsolicited param value") e outro em loop de "TM: Time jump detected" do
+# timesync com tempo simulado. A missão não usa parâmetros nem timesync.
+/**:
+  ros__parameters:
+    plugin_denylist:
+      - actuator_control
+      - ftp
+      - hil
+      - altitude
+      - debug_value
+      - image_pub
+      - px4flow
+      - vibration
+      - vision_speed_estimate
+      - wheel_odometry
+      - param
+/**/time:
+  ros__parameters:
+    timesync_mode: NONE
+    timesync_rate: 0.0
+    system_time_rate: 0.0
