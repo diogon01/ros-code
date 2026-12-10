@@ -1,0 +1,18 @@
+# O que a missão do cap. 20 deixa gravado (cap. 21). Lista seletiva: nada de image_raw
+# (as fotos já vão para arquivo, e o evento de captura aponta para elas).
+gravacao:
+  topicos:
+    - /uav1/mavros/state                  # modo, armado, conexão
+    - /uav1/mavros/local_position/pose    # o que o EKF achava
+    - /uav1/mavros/statustext/recv        # o que o autopiloto disse
+    - /uav1/ground_truth/odom             # o que o simulador sabia
+    - /uav1/capture_event                 # cada foto: pose, intrínsecos, arquivo
+    - /uav1/camera/camera_info
+    - /tf
+    - /tf_static
+    # A action da varredura, pelos tópicos internos (ocultos: começam com _).
+    # Não use --actions no rosbag2 0.33.4: com ele, medimos a descoberta parando
+    # antes de o MAVROS publicar estado e avisos, e esses tópicos ficaram vazios
+    # (cap. 21; a causa interna é hipótese nossa).
+    - /execute_sector_scan/_action/feedback
+    - /execute_sector_scan/_action/status
