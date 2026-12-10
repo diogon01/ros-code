@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import pytest
 import xacro
 
-from c12_robot.marcha import JUNTAS, angulos
+from c12_robot.marcha import JUNTAS, MAX_PASSOS_POR_S, angulos, frequencia_valida
 
 XACRO = os.path.join(os.path.dirname(__file__), '..', 'urdf', 'cao.urdf.xacro')
 
@@ -37,6 +37,34 @@ def test_tree_has_one_root(robot):
     assert len(children) == len(set(children))            # ninguém tem dois pais
     assert links - set(children) == {'base_link'}         # uma raiz só
     assert len(links) == 1 + 4 * 4                         # corpo + 4 x (ombro, coxa, canela, pé)
+
+
+def alcancados(robot):
+    """Links alcançados a partir de base_link, ou None se algum aparece duas vezes."""
+    filhos = {}
+    for j in robot.findall('joint'):
+        filhos.setdefault(j.find('parent').get('link'), []).append(j.find('child').get('link'))
+    vistos, fila = set(), ['base_link']
+    while fila:
+        n = fila.pop()
+        if n in vistos:
+            return None
+        vistos.add(n)
+        fila.extend(filhos.get(n, []))
+    return vistos
+
+
+def test_every_link_is_reached_once_from_the_root(robot):
+    assert alcancados(robot) == {l.get('name') for l in robot.findall('link')}
+
+
+def test_a_leg_closed_in_a_loop_is_caught(urdf):
+    """Uma perna presa no próprio pé, solta do corpo, tem de falhar."""
+    torto = ET.fromstring(urdf)
+    for j in torto.findall('joint'):
+        if j.get('name') == 'fe_abducao':
+            j.find('parent').set('link', 'fe_pe')
+    assert alcancados(torto) != {l.get('name') for l in torto.findall('link')}
 
 
 def test_every_link_with_body_has_mass(robot):
@@ -69,6 +97,40 @@ def test_gait_stays_inside_the_limits(robot):
         for name, value in angulos(k * 0.01).items():
             lo, hi = limits[name]
             assert lo <= value <= hi, (name, value)
+
+
+def test_gait_speed_stays_inside_the_limits(robot):
+    vmax = {j.get('name'): float(j.find('limit').get('velocity'))
+            for j in robot.findall('joint') if j.get('type') == 'revolute'}
+    f, dt = MAX_PASSOS_POR_S, 1e-4
+    for k in range(400):
+        t = k * 0.005
+        a, b = angulos(t, f), angulos(t + dt, f)
+        for name in a:
+            assert abs(b[name] - a[name]) / dt <= vmax[name], (name, t)
+
+
+@pytest.mark.parametrize('f, ok', [(1.0, True), (MAX_PASSOS_POR_S, True), (6.0, False),
+                                   (0.0, False), (-1.0, False), (float('nan'), False),
+                                   (float('inf'), False), ('2', False)])
+def test_frequency_validation(f, ok):
+    assert frequencia_valida(f) is ok
+
+
+def test_node_survives_an_invalid_frequency():
+    """O aviso de parâmetro inválido usa a API de log do rclpy atual (warning, não warn)."""
+    import rclpy
+    from rclpy.parameter import Parameter
+    from c12_robot.marcha import Marcha
+    rclpy.init()
+    try:
+        node = Marcha()
+        node.set_parameters([Parameter('passos_por_s', value=9.0)])
+        assert node._frequencia() == 1.0
+        node._tick()
+        node.destroy_node()
+    finally:
+        rclpy.shutdown()
 
 
 def test_trot_moves_diagonal_pairs_together():

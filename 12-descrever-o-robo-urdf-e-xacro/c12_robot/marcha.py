@@ -19,15 +19,28 @@ FASE = {'fe': 0.0, 'td': 0.0, 'fd': math.pi, 'te': math.pi}   # pares diagonais
 JUNTAS = [f'{p}_{j}' for p in PERNAS for j in ('abducao', 'quadril', 'joelho')]
 
 
-def angulos(t: float, passos_por_s: float = 1.0) -> dict:
-    """Ângulo (rad) de cada junta no instante t, dentro dos limites do URDF."""
+MAX_PASSOS_POR_S = 5.0   # acima disso, a junta mais rápida passa de 10 rad/s, o limite do URDF
+
+
+def angulos_na_fase(fase_base: float) -> dict:
+    """Ângulo (rad) de cada junta para uma fase da marcha, dentro dos limites do URDF."""
     out = {}
     for p in PERNAS:
-        fase = 2 * math.pi * passos_por_s * t + FASE[p]
+        fase = fase_base + FASE[p]
         out[f'{p}_abducao'] = 0.0
         out[f'{p}_quadril'] = 0.3 + 0.25 * math.sin(fase)
         out[f'{p}_joelho'] = -0.8 - 0.3 * max(0.0, math.sin(fase))   # dobra ao levantar
     return out
+
+
+def angulos(t: float, passos_por_s: float = 1.0) -> dict:
+    """Ângulos no instante t, com frequência constante."""
+    return angulos_na_fase(2 * math.pi * passos_por_s * t)
+
+
+def frequencia_valida(f) -> bool:
+    """Finita, positiva e baixa o bastante para as juntas respeitarem a velocidade do URDF."""
+    return isinstance(f, (int, float)) and math.isfinite(f) and 0.0 < f <= MAX_PASSOS_POR_S
 
 
 class Marcha(Node):
@@ -35,13 +48,28 @@ class Marcha(Node):
         super().__init__('marcha')
         self.declare_parameter('passos_por_s', 1.0)
         self._pub = self.create_publisher(JointState, 'joint_states', 10)
-        self._t0 = self.get_clock().now()
+        self._fase = 0.0
+        self._f = 1.0
+        self._ultimo = self.get_clock().now()
         self._timer = self.create_timer(1.0 / 30.0, self._tick)    # 30 Hz
+
+    def _frequencia(self) -> float:
+        f = self.get_parameter('passos_por_s').value
+        if frequencia_valida(f):
+            self._f = float(f)
+        else:
+            self.get_logger().warning(
+                f'passos_por_s={f!r} fora de (0, {MAX_PASSOS_POR_S}]; mantendo {self._f}',
+                throttle_duration_sec=5.0)
+        return self._f
 
     def _tick(self) -> None:
         now = self.get_clock().now()
-        t = (now - self._t0).nanoseconds * 1e-9
-        a = angulos(t, self.get_parameter('passos_por_s').value)
+        dt = (now - self._ultimo).nanoseconds * 1e-9
+        self._ultimo = now
+        # A fase acumula: mudar a frequência no meio não faz a perna saltar.
+        self._fase += 2 * math.pi * self._frequencia() * max(0.0, dt)
+        a = angulos_na_fase(self._fase)
         msg = JointState()
         msg.header.stamp = now.to_msg()
         msg.name = JUNTAS
