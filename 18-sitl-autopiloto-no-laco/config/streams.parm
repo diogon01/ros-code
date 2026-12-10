@@ -1,0 +1,11 @@
+# Taxas de telemetria da serial 0 (onde o MAVROS e a sonda conectam), já no boot.
+# Sem elas o ArduPilot manda HEARTBEAT e pouco mais; a pose local não sai.
+# Mesmo conteúdo do exp7_streams.parm do porte (ros2-lyrical).
+SR0_RAW_SENS 10
+SR0_EXT_STAT 10
+SR0_RC_CHAN  10
+SR0_RAW_CTRL 10
+SR0_POSITION 10
+SR0_EXTRA1   10
+SR0_EXTRA2   10
+SR0_EXTRA3   10
