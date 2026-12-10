@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!-- Mundo de inspeção (cap. 13), recorte do benkos_rig.sdf do porte (ros2-lyrical):
+     mesma física (DART, passo de 1 ms), mesmos sistemas, sol, chão, mar leve e a
+     plataforma Benkos em escala real. UAVs estáticos com câmera no lugar dos
+     4 UAVs com ArduPilot (esses chegam no cap. 18).
+     TEMPLATE: c13_world/world.py troca o marcador RIG (oil_rig_benkos ou
+     oil_rig_benkos_light) e o marcador UAVS (um bloco por UAV, de uav.sdf.in).
+     Os marcadores aparecem só fora dos comentários. -->
+<sdf version="1.9">
+  <world name="inspecao">
+    <physics name="1ms" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.45 0.45 0.48 1</ambient>
+      <background>0.70 0.80 0.92 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 300 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>600 600</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><plane><normal>0 0 1</normal><size>600 600</size></plane></geometry>
+          <material>
+            <ambient>0.55 0.55 0.55 1</ambient>
+            <diffuse>0.55 0.55 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="sea">
+      <static>true</static>
+      <pose>0 0 0.1 0 0 0</pose>
+      <link name="water">
+        <visual name="water_visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><plane><normal>0 0 1</normal><size>4000 4000</size></plane></geometry>
+          <material>
+            <ambient>0.0 0.10 0.20 1</ambient>
+            <diffuse>0.0 0.22 0.42 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Escala real (~209 m de altura). A pose põe a base no solo e o centro na origem. -->
+    <include>
+      <uri>model://@RIG@</uri>
+      <pose>17.99 -10.30 59.51 0 0 0</pose>
+    </include>
+
+    <!-- UAVs estáticos com câmera, um por face (o launch gera os blocos). -->
+@UAVS@
+  </world>
+</sdf>
