@@ -1,0 +1,17 @@
+# colcon
+/build/
+/install/
+/log/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# segredos
+.env
+.env.*
+*.pem
+*.key
+# bags e saídas de execução ficam fora do git
+*.mcap
+*.db3
+*.bag
